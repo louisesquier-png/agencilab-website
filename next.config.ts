@@ -1,6 +1,16 @@
 import type { NextConfig } from "next";
 
+// Adresse propre du site sur Vercel. www.agencilab.com est appelé à être servi par l'application Agencilab, qui passe à ce
+// site toute adresse qu'elle ne sert pas elle-même. Les fichiers de Next (/_next/static) et les images optimisées
+// (/_next/image) de ce site doivent alors venir de son adresse propre : sur www.agencilab.com, /_next appartient à
+// l'application. Vercel sert ces fichiers avec access-control-allow-origin: *, les polices passent donc.
+// Seulement en production : un aperçu garde ses propres fichiers.
+const ORIGINE = "https://agencilab-website.vercel.app";
+const production = process.env.VERCEL_ENV === "production";
+
 const nextConfig: NextConfig = {
+  assetPrefix: production ? ORIGINE : undefined,
+  images: production ? { path: `${ORIGINE}/_next/image` } : undefined,
   async redirects() {
     return [
       // L'ancienne URL /turnoff a été renommée en /sevrage.
